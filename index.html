@@ -105,14 +105,14 @@ works.forEach((work, i) => {
   figure.querySelector("span").textContent = work.details;
  figure.querySelector("button").onclick = () => {
   if (work.link) {
-    window.location.href = work.link;
-  } else {
+  window.open(work.link, "_blank", "noopener");  } else {
     big.src = img.src;
     big.alt = img.alt;
     viewer.showModal();
   }
 };
   figure.dataset.cat = work.category;
+  if (work.link) figure.querySelector("button").style.cursor = "pointer";
   gallery.append(figure);
 });
 
