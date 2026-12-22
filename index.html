@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name, artist</title>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wall:#eef0ee;--ink:#17201d;--soft:#55605c;--accent:#2438b8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--wall:#1b201f;--ink:#eceeec;--soft:#a7b0ac;--accent:#9dabff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--wall);color:var(--ink);font:400 1.05rem/1.6 "Andika",system-ui,sans-serif;padding:0 6vw}
+header{padding:12vh 0 8vh}
+h1{font-size:clamp(2.25rem,6vw,4.5rem);line-height:.95;letter-spacing:-.03em}
+header p{max-width:34rem;margin-top:1.5rem;color:var(--soft)}
+a{color:var(--accent)}
+.avatar{width:9rem;height:9rem;border-radius:50%;object-fit:cover;margin-bottom:2rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 2rem;border-bottom:1px solid var(--soft);margin-bottom:3rem}
+nav button{font-family:inherit;font-size:1.15rem;font-weight:700;line-height:1.4;color:var(--soft);background:none;border:0;border-bottom:4px solid transparent;padding:.6rem 0;cursor:pointer}
+nav button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
+figure[hidden]{display:none}
+main{columns:3 18rem;column-gap:4vw}
+figure{break-inside:avoid;margin-bottom:4rem}
+figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+img{display:block;max-width:100%;width:100%;box-shadow:0 14px 24px -14px #0007}
+figcaption{margin-top:.8rem;line-height:1.4}
+figcaption span{display:block;color:var(--soft);font-size:.9rem}
+dialog{margin:auto;border:0;padding:0;background:none;max-width:94vw;max-height:94vh}
+dialog img{width:auto;max-height:92vh;cursor:zoom-out}
+dialog::backdrop{background:#000e}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+footer{padding:4rem 0}
+</style>
+</head>
+<body>
+<header>
+  <img class="avatar" id="avatar" src="images/profile.jpg" alt="Portrait of Your Name">
+  <h1>Your Name</h1>
+  <p>A sentence or two about what you make, the materials you use, and where you work.</p>
+</header>
+
+<nav aria-label="Categories">
+  <button data-cat="academic">Academic Projects</button>
+  <button data-cat="illustration">Illustrations + Design</button>
+  <button data-cat="public">Public Art</button>
+</nav>
+
+<main id="gallery"></main>
+
+<footer>
+  For commissions and prints, email <a href="mailto:you@example.com">you@example.com</a>.
+</footer>
+
+<dialog id="viewer" aria-label="Enlarged artwork"><button style="border:0;padding:0;background:none"><img alt=""></button></dialog>
+
+<script>
+// EDIT THIS LIST: put your pictures in an "images" folder next to this file.
+// File names are case-sensitive on GitHub.
+// category must be "academic", "illustration" or "public".
+const works = [
+  { category: "academic", file: "images/piece1.jpg", title: "First piece",  details: "Oil on canvas, 2026" },
+  { category: "illustration", file: "images/piece2.jpg", title: "Second piece", details: "Watercolor, 2026" },
+  { category: "public", file: "images/piece3.jpg", title: "Third piece",  details: "Ink on paper, 2025" },
+];
+
+const gallery = document.getElementById("gallery");
+const viewer = document.getElementById("viewer");
+const big = viewer.querySelector("img");
+
+// Shown until your own image is found
+const placeholder = (color) => "data:image/svg+xml," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><rect width="800" height="1000" fill="${color}"/></svg>`);
+const colors = ["#2438b8", "#d9a21b", "#2f6b57"];
+
+works.forEach((work, i) => {
+  const figure = document.createElement("figure");
+  figure.innerHTML = `<button><img loading="lazy"></button><figcaption><b></b><span></span></figcaption>`;
+  const img = figure.querySelector("img");
+  img.onerror = () => { img.onerror = null; img.src = placeholder(colors[i % colors.length]); };
+  img.src = work.file;
+  img.alt = `${work.title}, ${work.details}`;
+  figure.querySelector("b").textContent = work.title;
+  figure.querySelector("span").textContent = work.details;
+  figure.querySelector("button").onclick = () => {
+    big.src = img.src;
+    big.alt = img.alt;
+    viewer.showModal();
+  };
+  figure.dataset.cat = work.category;
+  gallery.append(figure);
+});
+
+const tabs = document.querySelectorAll("nav button");
+function show(cat) {
+  tabs.forEach(t => t.setAttribute("aria-pressed", t.dataset.cat === cat));
+  gallery.querySelectorAll("figure").forEach(f => f.hidden = f.dataset.cat !== cat);
+}
+tabs.forEach(t => t.onclick = () => show(t.dataset.cat));
+show("academic");
+
+const avatar = document.getElementById("avatar");
+const blank = () => { avatar.onerror = null; avatar.src = placeholder("#8a948f"); };
+avatar.onerror = blank;
+if (avatar.complete && !avatar.naturalWidth) blank();
+
+viewer.onclick = () => viewer.close();
+</script>
+</body>
+</html>
