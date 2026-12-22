@@ -14,7 +14,12 @@ header{padding:12vh 0 8vh}
 h1{font-size:clamp(2.25rem,4vw,2rem);line-height:.95;letter-spacing:-.03em}
 header p{max-width:34rem;margin-top:1.5rem;color:var(--soft)}
 a{color:var(--accent)}
-.avatar{width:9rem;height:9rem;border-radius:50%;object-fit:cover;margin-bottom:2rem}
+.avatar{.avatar{width:9rem;height:9rem;margin-bottom:2rem;perspective:800px}
+.avatar span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.avatar img{position:absolute;inset:0;height:100%;border-radius:50%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.avatar img+img{transform:rotateY(180deg)}
+.avatar:hover span,.avatar:focus span{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.avatar span{transition:none}}}
 nav{display:flex;flex-wrap:wrap;gap:.5rem 2rem;border-bottom:1px solid var(--soft);margin-bottom:3rem}
 nav button{font-family:inherit;font-size:1.15rem;font-weight:700;line-height:1.4;color:var(--soft);background:none;border:0;border-bottom:4px solid transparent;padding:.6rem 0;cursor:pointer}
 nav button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
@@ -34,7 +39,12 @@ footer{padding:4rem 0}
 </head>
 <body>
 <header>
-  <img class="avatar" id="avatar" src="images/profile.jpg" alt="Paper illustration portrait of Christine Ochs-Naderer">
+  <div class="avatar" tabindex="0">
+  <span>
+    <img id="avatar" src="images/profile.jpg" alt="Portrait of Your Name">
+    <img src="images/profile2.jpg" alt="">
+  </span>
+</div>
   <h1>Christine Ochs-Naderer</h1>
   <p>Writing Researcher + Collage Artist<br>Blending academic reserach with paper-cut collage, I study the forgotten, ordinary composition that surrounds us every day.</p>
 </header>
