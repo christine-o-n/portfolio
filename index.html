@@ -14,9 +14,9 @@ header{padding:12vh 0 8vh}
 h1{font-size:clamp(2.25rem,4vw,2rem);line-height:.95;letter-spacing:-.03em}
 header p{max-width:34rem;margin-top:1.5rem;color:var(--soft)}
 a{color:var(--accent)}
-.avatar{width:9rem;height:9rem;margin-bottom:2rem;perspective:800px}
+.avatar{width:12rem;height:12rem;margin-bottom:2rem;perspective:800px}
 .avatar span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s}
-.avatar img{position:absolute;inset:0;height:100%;border-radius:50%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.avatar img{position:absolute;inset:0;height:100%;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .avatar img+img{transform:rotateY(180deg)}
 .avatar:hover span,.avatar:focus span{transform:rotateY(180deg)}
 @media (prefers-reduced-motion:reduce){.avatar span{transition:none}}
