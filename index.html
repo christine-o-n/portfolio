@@ -73,7 +73,7 @@ header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2rem}
 // File names are case-sensitive on GitHub.
 // category must be "academic", "illustration" or "public".
 const works = [
-  { category: "academic", file: "images/piece1.jpg", title: "First piece",  details: "Oil on canvas, 2026" },
+  { category: "academic", file: "images/piece1.jpg", title: "Autopsy of a Breakup: A Matter of Love and Loss",  details: "Published in <i>Literate Activity: Perspectives on Textual Practices in the World</i>, 2026", link: "https://wacclearinghouse.org/docs/literate-activity/v1n1/ochs-naderer.pdf"},
   { category: "academic", file: "images/piece2.jpg", title: "First piece",  details: "Oil on canvas, 2026" },
   { category: "academic", file: "images/piece3.jpg", title: "First piece",  details: "Oil on canvas, 2026" },
   { category: "academic", file: "images/piece4.jpg", title: "First piece",  details: "Oil on canvas, 2026" },
@@ -103,11 +103,15 @@ works.forEach((work, i) => {
   img.alt = `${work.title}, ${work.details}`;
   figure.querySelector("b").textContent = work.title;
   figure.querySelector("span").textContent = work.details;
-  figure.querySelector("button").onclick = () => {
+ figure.querySelector("button").onclick = () => {
+  if (work.link) {
+    window.location.href = work.link;
+  } else {
     big.src = img.src;
     big.alt = img.alt;
     viewer.showModal();
-  };
+  }
+};
   figure.dataset.cat = work.category;
   gallery.append(figure);
 });
